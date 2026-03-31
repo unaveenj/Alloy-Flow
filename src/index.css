@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  body {
+    background-color: #0F1117;
+    color: #E4EBF5;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar       { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #0F1117; }
+  ::-webkit-scrollbar-thumb { background: #232D42; border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2E3D5A; }
+}
+
+/* ─── Flow-line animation (SVG stroke-dashoffset) ─── */
+@keyframes dash-flow {
+  from { stroke-dashoffset: 16; }
+  to   { stroke-dashoffset:  0; }
+}
+
+.flow-line {
+  stroke-dasharray: 5 3;
+  animation: dash-flow 1.2s linear infinite;
+}
+.flow-line-delayed {
+  stroke-dasharray: 5 3;
+  animation: dash-flow 1.2s 0.5s linear infinite;
+}
+
+/* ─── AlloyNode custom node ─── */
+.alloy-node {
+  min-width:     184px;
+  padding:       10px 12px;
+  border-radius: 8px;
+  border:        1.5px solid #232D42;   /* overridden via inline style per node */
+  background:    #1C2333;
+  cursor:        pointer;
+  transition:    border-color 0.15s, box-shadow 0.15s;
+}
+
+/* Remove React Flow's default selection outline — we handle it ourselves */
+.react-flow__node-alloyNode       { box-shadow: none !important; }
+.react-flow__node-alloyNode:focus { outline: none; }
+
+/* Handles */
+.alloy-handle {
+  width:        10px    !important;
+  height:       10px    !important;
+  background:   #2E3D5A !important;
+  border:       2px solid #1C2333 !important;
+  border-radius: 50%    !important;
+  transition:   background 0.15s, border-color 0.15s;
+}
+.alloy-handle:hover {
+  background:    #FF8C42 !important;
+  border-color:  #FF8C42 !important;
+}
+
+/* ─── React Flow overrides ─── */
+.react-flow__background {
+  background-color: #0B0E15 !important;
+}
+
+/* Controls */
+.react-flow__controls {
+  background: #161B27 !important;
+  border: 1px solid #232D42 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+  gap: 0 !important;
+}
+
+.react-flow__controls-button {
+  background: #161B27 !important;
+  border: none !important;
+  border-bottom: 1px solid #1C2333 !important;
+  color: #7A8AA3 !important;
+  width: 32px !important;
+  height: 32px !important;
+  transition: background 0.15s, color 0.15s;
+}
+.react-flow__controls-button:last-child {
+  border-bottom: none !important;
+}
+.react-flow__controls-button:hover {
+  background: #1C2333 !important;
+  color: #E4EBF5 !important;
+}
+.react-flow__controls-button svg {
+  fill: currentColor !important;
+  max-width: 13px !important;
+  max-height: 13px !important;
+}
+
+/* MiniMap */
+.react-flow__minimap {
+  background: #161B27 !important;
+  border: 1px solid #232D42 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+  overflow: hidden;
+}
+.react-flow__minimap-mask {
+  fill: rgba(11, 14, 21, 0.75) !important;
+}
+
+/* Edges */
+.react-flow__edge-path {
+  stroke: #2E3D5A !important;
+  stroke-width: 2 !important;
+}
+.react-flow__edge.selected .react-flow__edge-path,
+.react-flow__edge:hover .react-flow__edge-path {
+  stroke: #5B8DEF !important;
+}
+
+/* Connection line (while dragging) */
+.react-flow__connection-line {
+  stroke: #FF8C42 !important;
+  stroke-width: 2 !important;
+}
+
+/* Handles */
+.react-flow__handle {
+  background: #2E3D5A !important;
+  border: 2px solid #161B27 !important;
+  width: 10px !important;
+  height: 10px !important;
+  transition: background 0.15s, border-color 0.15s;
+}
+.react-flow__handle:hover {
+  background: #FF8C42 !important;
+  border-color: #FF8C42 !important;
+}
+
+/* Attribution */
+.react-flow__attribution {
+  background: transparent !important;
+}
+.react-flow__attribution a {
+  color: #2E3D5A !important;
+  font-size: 9px !important;
+}
