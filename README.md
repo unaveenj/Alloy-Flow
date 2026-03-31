@@ -66,17 +66,47 @@ Click a node to open its config form on the right. Required fields are validated
 
 ---
 
-## Quick Start
+## Running the App
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) v18 or later
+- npm (comes with Node.js)
+
+### 1. Clone the repository
 
 ```bash
-# Install dependencies
-npm install
+git clone https://github.com/unaveenj/Alloy-Flow.git
+cd Alloy-Flow
+```
 
-# Start the dev server
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Start the dev server
+
+```bash
 npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### 4. Build for production
+
+```bash
+npm run build
+```
+
+The static output is written to `dist/` — deploy it to any static host (Vercel, Netlify, GitHub Pages, etc.).
+
+### 5. Preview the production build locally
+
+```bash
+npm run preview
+```
 
 ---
 
